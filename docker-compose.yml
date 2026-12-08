@@ -1,0 +1,35 @@
+services:
+  show-me-now:
+    build:
+      context: .
+      args:
+        # Override when the default Go module proxy is unreachable.
+        GOPROXY: ${GOPROXY:-https://proxy.golang.org,direct}
+    image: show-me-now:latest
+    container_name: show-me-now
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      PORT: "8080"
+      DATA_DIR: /data
+      TZ: Asia/Shanghai
+      # Public origin used when generating links; empty means "use the request".
+      BASE_URL: ${BASE_URL:-}
+      # Optional: set to require an upload token on every create request.
+      UPLOAD_TOKEN: ${UPLOAD_TOKEN:-}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-52428800}
+      DEFAULT_TTL_SECONDS: ${DEFAULT_TTL_SECONDS:-86400}
+      MAX_TTL_DAYS: ${MAX_TTL_DAYS:-365}
+      CLEANUP_INTERVAL_SECONDS: ${CLEANUP_INTERVAL_SECONDS:-600}
+    volumes:
+      - smn-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  smn-data:

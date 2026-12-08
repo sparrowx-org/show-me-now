@@ -1,0 +1,4 @@
+# esbuild ships a postinstall script that validates its native binary; pnpm
+# refuses to install silently ignored build scripts, so approve it explicitly.
+allowBuilds:
+  esbuild: true

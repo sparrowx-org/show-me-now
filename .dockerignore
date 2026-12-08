@@ -1,0 +1,8 @@
+.git
+.gitignore
+data
+node_modules
+bin
+internal/webui/dist
+*.log
+.DS_Store

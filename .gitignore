@@ -1,0 +1,21 @@
+# runtime data
+/data/
+*.db
+*.db-shm
+*.db-wal
+
+# build output
+/internal/webui/dist/*
+!/internal/webui/dist/.gitkeep
+/bin/
+
+# node
+node_modules/
+.vite/
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.log
+.env
+.env.local
